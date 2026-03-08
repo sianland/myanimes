@@ -1,9 +1,5 @@
 # Entorno virtual
-venv/
 env/
-ENV/
-
-# Python
 __pycache__/
 *.py[cod]
 *.pyo
@@ -16,22 +12,8 @@ db.sqlite3-journal
 # Variables de entorno
 .env
 
-# Archivos de logs
-*.log
-
 # Archivos de sistema
 .DS_Store
-Thumbs.db
 
-# Archivos de IDE
-.vscode/
-.idea/
-
-# Archivos de migración compilados
-*.pyc
-
-# Static collected files (producción)
-# staticfiles/
-
-# Media (opcional según proyecto)
-# media/
+# Carpeta de media (imágenes subidas)
+MyAnimes/media/
