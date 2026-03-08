@@ -1,0 +1,34 @@
+{% extends 'base/base.html' %}
+
+{% block main %}
+    <div id="content">
+        <main>
+            <div id="recently-watched">
+                <p>Últimos vistos</p>
+                <div id="carrousel-recently-watched">
+                    {% for ultimo in filtro_ultimos %}
+                    <div class="border-img">
+                        <a href="{% url 'detalle' ultimo.id %}">
+                             <img src="{{ ultimo.image_url_real }}" alt="{{ ultimo.title }}">
+                        </a>
+                    </div>
+                    {% endfor %}
+                    
+                </div>
+            </div><br>
+            <div id="top-animes">
+                <p>Top Animes</p>
+                <div id="carrousel-top-animes">
+                    {% for score in filtro_score %}
+                    <div class="border-img">
+                        <a href="{% url 'detalle' score.id %}">
+                            <img src="{{ score.image_url_real }}" alt="{{ score.title }}">
+                        </a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+        </main>
+    </div>
+{% endblock %}

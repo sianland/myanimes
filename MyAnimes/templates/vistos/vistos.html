@@ -1,0 +1,41 @@
+{% extends 'base/base.html' %}
+{% block title %}MyAnimes - Vistos{% endblock %}
+
+{% block main %}
+    <div id="content">
+        <br>
+        <div class="ordenar" style="text-align: center;">
+            <a href="?orden=recientes">Últimos vistos</a> |
+            <a href="?orden=antiguos">Primeros vistos</a>
+        </div>
+        <main id="carrousel">
+            {% for entrada in entradas %}
+            <div class="item">
+                <div class="border {{ entrada.recommends }}">
+                    <div class="image-score">
+                        <a href="{% url 'detalle' entrada.id %}">
+                             <img src="{{ entrada.image_url_real }}" alt="{{ entrada.title }}">
+                        </a>
+                        <div class=" score {{ entrada.score_class }}"><p>{{ entrada.score }}</p></div>
+                    </div>
+                    <div class="title">
+                        <p>{{ entrada.title }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </main>
+        <br>
+        <div class="paginacion" style="text-align: center;">
+            {% if entradas.has_previous %}
+                <a href="?page={{ entradas.previous_page_number }}&orden={{ orden }}">« Anterior</a>
+            {% endif %}
+
+            <span>Página {{ entradas.number }} de {{ entradas.paginator.num_pages }}</span>
+
+            {% if entradas.has_next %}
+                <a href="?page={{ entradas.next_page_number }}&orden={{ orden }}">Siguiente »</a>
+            {% endif %}
+        </div>
+    </div>
+    {% endblock %}

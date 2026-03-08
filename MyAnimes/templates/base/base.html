@@ -1,0 +1,55 @@
+{% load static %}
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% block extra_css %}<link rel="stylesheet" href="{% static 'css/style.css' %}?v=3">{% endblock %}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <title>{% block title %} MyAnimes {% endblock %}</title>
+</head>
+<body>
+    {% block header %}
+    <div id="header">
+        <header>
+            <div id="logo">
+                <ul>
+                    <li>Logo</li>
+                </ul>
+            </div>
+            <div id="menu">
+                <ul>
+                    {% block links %}
+                    <li><a href="{% url 'index' %}">Inicio</a></li>
+                    <li><a href="{% url 'vistos' %}">Vistos</a></li>
+                    <li><a href="{% url 'topAnimes' %}">Top Animes</a></li>
+                    <li>
+                        <form action="{% url 'buscar' %}" method="get">
+                            <input type="text" name="q" placeholder="Buscar anime..." value="{{ request.GET.q }}">
+                            <button type="submit">🔍</button>
+                        </form>
+                    </li>
+                    {% endblock %}
+                </ul>
+            </div>
+            <div id="user">
+                <ul>
+                    <li><a href="{% url 'admin:index' %}">Usuario</a></li>
+                </ul>
+            </div>
+        </header>
+    </div>
+    {% endblock %}
+
+    {% block main %} {% endblock %}
+
+    {% block footer %}
+    <div id="footer">
+        <footer>
+            <p>Links | <a href="https://myanimelist.net" target="_blank">Myanimelist</a></p>
+        </footer>
+    </div>
+    {% endblock %}
+</body>
+</html>

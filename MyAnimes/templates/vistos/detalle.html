@@ -1,0 +1,36 @@
+{% extends 'base/base.html' %}
+
+{% block title %}MyAnimes - Frieren{% endblock %}
+
+{% block main %}
+    <div id="content">
+        <main class="detalle-anime">
+            <div id="anime-title"><h1>{{ entrada.title }}</h1></div>
+            <section>
+                <div>
+                    <div><p>Rank #{{ rank }} of {{ total_entradas }}</p></div>
+                    <div class="image-score-detail">
+                        <img src="{{ entrada.image_url_real }}" alt="{{ entrada.title }}">
+                        <div class="score-details {{ entrada.score_class }}"><p>{{ entrada.score }}</p></div>
+                    </div>
+                    <div id="info-anime">
+                        <div>Studio: {{ entrada.studio }}</div>
+                        <div>Episodes: {{ entrada.episodes }}</div>
+                        <div>Genres: {{ entrada.genres }}</div>
+                        <div>Date release: {{ entrada.date_release }}</div>
+                    </div>
+                </div>
+                <div id="text-container">
+                    <div>
+                        <h2>Sinopsis</h2>
+                        <p>{{ entrada.resume }}</p>
+                    </div>
+                    <div>
+                        <h2>Review</h2>
+                        <p>{{ entrada.review }}</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+{% endblock %}

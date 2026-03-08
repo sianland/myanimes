@@ -1,0 +1,231 @@
+body {
+    margin: 0;
+    min-height: 100vh;
+    width: 100%;
+    background-color: black;
+    color: white;
+    font-family: "Montserrat", sans-serif;
+    display: flex;
+    flex-direction: column;
+}
+a {
+    color: white;
+    text-decoration: none;
+}
+a:hover {
+    text-decoration: underline;
+}
+
+/* Header content */
+header {
+    background: linear-gradient(to right,rgb(45, 45, 45), rgb(0, 0, 0));
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+header li{
+    display: inline;
+}
+#menu li{
+    margin-right: 30px;
+}
+li form {
+    display: inline;
+}
+
+/* content */
+#content {
+    flex: 1;
+    margin: 30px;
+    margin-top: 0px;
+    height: 100%;
+}
+.border-img {
+    width: 150px;
+    height: 235px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.border-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#top-animes p, #recently-watched p{
+    text-align: center;
+}
+
+#carrousel-recently-watched {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+#carrousel-top-animes {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* Main content vistos */
+.title {
+    color: whitesmoke;
+    font-weight: bold;
+    text-shadow: 1px 1px 1px black;
+}
+#carrousel {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap; /* 👈 permite que bajen a otra fila */
+    /* display: grid;
+    grid-template-columns: repeat(4, 1fr); */
+    gap: 20px;
+}
+.item {
+    /* flex: 0 0 calc(33.333% - 10px); */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.border {
+    color: black;
+    /* background-color: gold; */
+    width: 280px;
+    height: 440px;
+    border-radius: 20px;
+    border: 1px solid rgb(233, 233, 233);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+.gold, .Gold{
+    /* background-color: gold; */
+    background: linear-gradient(to right,gold,rgb(183, 155, 1), gold, rgb(183, 155, 0));
+}
+.silver, .Silver {
+    background-color: rgb(107, 107, 107);
+    background: linear-gradient(to right,rgb(127, 127, 127),rgb(95, 95, 95), rgb(127, 127, 127), rgb(107, 107, 107));
+}
+.bronze, .Bronze {
+    background-color: rgb(226, 155, 40);
+    background: linear-gradient(to right,rgb(192, 131, 34),rgb(130, 88, 21), rgb(226, 155, 40), rgb(193, 131, 31));
+}
+.normal, .Normal {
+    background-color: rgb(208, 208, 208, 0.1);
+    /* background: linear-gradient(to right,rgb(226, 226, 226),rgb(224, 224, 224), rgb(211, 211, 211), rgb(221, 221, 221)); */
+}
+
+.score1 {
+    color: rgb(54, 231, 27);
+}
+
+.score2 {
+    color: rgb(172, 224, 29);
+} 
+
+.score3 {
+    color: rgb(255, 193, 47);
+}
+.score4 {
+    color: rgb(255, 120, 47);
+}
+
+
+.image-score img {
+    width: 250px;
+    height: 350px;
+    border-radius: 20px;
+}
+.score {
+    position: relative; 
+    display: inline-block;
+}
+.score p{
+    font-size: 20pt;
+    background: rgb(21, 21, 21);
+    border-top-right-radius: 10px;
+    position: absolute;
+    padding: 5px;
+    top: -69px;
+    right: 196px;
+}
+
+/* Main content detalle */
+#anime-title h1{
+    font-size: 17pt;
+    padding: 10px;
+}
+.detalle-anime {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+section {
+    padding-right: 40px;
+    padding-left: 40px;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+}
+
+#text-container {
+    padding: 50px;
+    border-radius: 15px;
+    color: black;
+    background-color: beige;
+}
+#text-container h2{
+    font-size: 15pt;
+}
+.image-score-detail img {
+    width: 300px;
+    height: 400px;
+    /* border-radius: 20px; */
+}
+.score-details {
+    position: relative; 
+    display: inline-block;
+}
+.score-details p{
+    font-size: 20pt;
+    background: rgb(21, 21, 21);
+    border-top-right-radius: 10px;
+    position: absolute;
+    padding: 5px;
+    top: -69px;
+    right: 247px;
+}
+
+/*. Main content top_animes  */
+#tabla-top-animes {
+    text-align: center;
+}
+#main-top-animes {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.table-title {
+    text-align: left;
+}
+.td-image img{
+    height: 100px;
+    width: 70px;
+}
+
+
+
+/* Footer content */
+footer {
+    padding: 20px;
+    background: linear-gradient(to right,rgb(45, 45, 45), rgb(0, 0, 0));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

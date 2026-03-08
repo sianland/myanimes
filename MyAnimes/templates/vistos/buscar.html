@@ -1,0 +1,31 @@
+{% extends 'base/base.html' %}
+{% block title %}MyAnimes - Vistos{% endblock %}
+
+{% if query %}
+    <p>Mostrando resultados para: <strong>{{ query }}</strong></p>
+{% endif %}
+
+{% block main %}
+    <div id="content">
+        <main id="carrousel">
+            {% for entrada in resultados %}
+            <div class="item">
+                <div class="border {{ entrada.recommends }}">
+                    <div class="image-score">
+                        <a href="{% url 'detalle' entrada.id %}">
+                             <img src="{{ entrada.image_url_real }}" alt="{{ entrada.title }}">
+                        </a>
+                        <div class=" score {{ entrada.score_class }}"><p>{{ entrada.score }}</p></div>
+                    </div>
+                    <div class="title">
+                        <p>{{ entrada.title }}</p>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div><p>No se encontraron resultados...</p></div>
+            {% endfor %}
+        
+        </main>
+    </div>
+    {% endblock %}

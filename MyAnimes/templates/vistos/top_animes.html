@@ -1,0 +1,28 @@
+{% extends 'base/base.html' %}
+{% block title %}MyAnimes - Top Animes{% endblock %}
+{% block main %}
+<br>
+<div id="content">
+    <main id="main-top-animes">
+        <table id="tabla-top-animes" cellpadding="3px">
+            <tr>
+                <td>Rank</td>
+                <td colspan="2">Title</td>
+                <td>Score</td>
+            </tr>
+            {% for entrada in entradas %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td class="td-image">
+                    <div>
+                        <img src="{{ entrada.image_url_real }}" alt="{{ entrada.title }}">
+                    </div>
+                </td>
+                <td class="table-title">{{ entrada.title }}</td>
+                <td>{{ entrada.score }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </main>
+</div>
+{% endblock %}
